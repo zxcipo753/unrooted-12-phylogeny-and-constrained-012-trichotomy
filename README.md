@@ -1,61 +1,76 @@
-# Unrooted Binary (1,2)-Phylogeny in Polynomial Time and the Complexity Trichotomy of Constrained Persistent Phylogeny
+# Linear-Time Unrooted Binary (1,2)-Phylogeny and a Trichotomy for Constrained Persistent Phylogeny
 
-Qian Peng (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and Peiwei Wu
+Qian Peng and Peiwei Wu (2026). [Zenodo preprint, version 2.0.0](https://doi.org/10.5281/zenodo.25128855).
 
-December 12, 2026
+[Manuscript (PDF)](https://github.com/zxcipo753/unrooted-12-phylogeny-and-constrained-012-trichotomy/blob/v2.0.0/main.pdf) · [LaTeX source](https://github.com/zxcipo753/unrooted-12-phylogeny-and-constrained-012-trichotomy/blob/v2.0.0/main.tex)
 
-[Manuscript source](main.tex) | [Repository](https://github.com/zxcipo753/unrooted-12-phylogeny-and-constrained-012-trichotomy) | [Citation metadata](CITATION.cff)
+## Results and reading guide
 
-## Results
+Each character has at most one region of ones and at most two regions of zeros in an unrooted tree. In the rooted model a character may be gained once and lost once. A pre-gain pin forbids acquisition along the path to the specified zero. A post-loss pin requires both events on that path.
 
-Given a binary matrix with $n$ rows and $m$ columns, we ask whether all columns can be realized on one tree. Each unrooted character may have at most one connected region of ones and at most two connected regions of zeros. In a directed history, an observed zero may precede the unique gain or follow the unique loss. A pin specifies which of these histories is required at a particular cell.
+Theorems 1 and 2 give recognition and construction in optimal deterministic worst-case time $\Theta(nm)$ on dense matrices with one word per cell, without extra prescriptions. The two one-sided algorithms use the order of an unpinned unrooted tree with one extra all-zero observation. The desired solution need not refine that tree. Theorem 2 also covers $q$ streamed clade prescriptions in $O(nm+nq)$ time and $O(nm)$ words for $n,m\ge1$. Display is tested before contracting event-free edges.
 
-| Model | Decision | Construction or hardness restriction |
-| --- | --- | --- |
-| Unrooted binary $(1,2)$ | In P | $O(n^4m)$ time, at most $2m$ edges, explicit vertex labels and row placements |
-| Directed, pre-gain pins only | In P | $O(n^3m^3)$ time, at most $2m$ single-event edges |
-| Directed, post-loss pins only | In P | $O(n^3m^3)$ time, at most $2m$ single-event edges |
-| Directed, both pin types available | NP-complete | Even with nonempty supports and at most one pre-gain and two post-loss pins per column |
+| Location | Argument |
+| --- | --- |
+| Sections 2 and 3, Appendix A | Split closure, retained intersections, charges, probe bound and the separate sparse zero-triple algorithm |
+| Section 4 | One-sided extension, candidate clades, the two-interval order and the update of post-loss component counts |
+| Section 5 | Hardness for one pin per column and at most one per row, and separately for exactly one pin of each type in every column |
+| Section 6 and Table 1 | Exact factors, the subset recurrence, the empty-support case, spanning gains and the private-row lemma |
+| Appendix B | Minimal infeasible dimensions, counts on labeled rows and infinite obstruction families |
+| Appendix C | Loss and gain orders, parent maps for inclusion forests, and the one-row slices |
+| Appendix D | Recursion weights by columns, sharing across changing complements and incidence bounds |
+| Appendix E | Scope of the checks and selected counts |
 
-Free zeros are allowed in all directed cases. The deterministic algorithms use $O(n^2+nm)$ words for $n,m\geq 1$. Directed output records the root, parent indices, events and row placements. A single vertex suffices when either dimension is zero.
+For mixed pins put $N=n+m+2$. For $X=P,F$, write $k_X$ and $p_X$ for the numbers of columns and cells bearing pins of type $X$. The parameters in each row below are taken individually.
 
-The unrooted problem allows arbitrary ancestral vectors and internal or coincident row placements. There is no specified outgroup. The directed problem fixes the all-zero root and allows at most one gain and one subsequent loss per character in the entire tree. Forbidding persistence at selected zeros gives exactly the pre-gain case, the constrained persistent perfect phylogeny problem of [Bonizzoni et al.](https://doi.org/10.1186/1471-2164-15-S6-S10).
+| Parameter | Constructive bound |
+| --- | --- |
+| Rows $n$ | $O(3^n N^3)$ time |
+| Columns $m$ | $O(2^m N^{12})$ time and $O(N^5)$ words |
+| Maximum support size $s$ | $O(3^{s+1}N^{11})$ time |
+| $k$ chosen from $k_P,k_F,p_P,p_F$ | $2^{O(k\log(k+2))}N^{O(1)}$ time |
+| No $K_{b,b}$ in the support incidence graph | $O(99^b N^{15})$ time and space |
+| Treewidth $w$ of the support or nonfree incidence graph | $2^{O(w)}N^{O(1)}$ time |
 
-## Reading the proofs
-
-- Sections 2 through 4 give the split criterion, prove when prescribed splits extend a feasible matrix, and derive the bound on pair trials. The projection at each node includes the outside branch.
-- Section 5 separates the rooted and unrooted conventions on four rows and characterizes matrices with three zeros per column by a matching that hits every zero triple.
-- Section 6 proves a common extension lemma for the two one-sided cases. A lowest common ancestor preserves pre-gain pins, while a branch graft preserves post-loss pins. A four-row obstruction and a reduction from 3-SAT explain the mixed case.
-- Section 7 describes the independent finite checks. The general theorems have analytic proofs.
-
-The companion preprint [A Polynomial-Time Algorithm for General 1-Dollo Persistent Phylogeny via Laminar Closure](https://doi.org/10.5281/zenodo.25116759) develops the rooted, unpinned closure method.
+Under ETH the exponential orders in $n,m,s,w$ are necessary. The lower bounds do not specify optimal bases. The case of two rows bearing pins of a given type remains unresolved in this paper.
 
 ## Reproduction
 
-Build the manuscript with `tectonic main.tex`. The bibliography is included in the source.
-
-The standalone verifier `verify_unrooted_and_constrained_phylogeny.py` uses only the Python standard library. Run both modes from the directory containing the program.
+The manuscript is a self-contained LaTeX file with an inline bibliography. When the manuscript is present, run `tectonic main.tex` in its directory. The separate verification archive contains the same scripts and result files as the full package. Neither runner reads the PDF or requires network access. The two outputs can be reproduced independently from the directory containing `scripts`.
 
 ```sh
-python3 -W error -I -B verify_unrooted_and_constrained_phylogeny.py
-python3 -O -W error -I -B verify_unrooted_and_constrained_phylogeny.py
+python3 -W error -I -B scripts/verify_all.py > base-local.json
+python3 -W error -I -B scripts/verify_supplement.py > supplement-local.json
+cmp results/base.json base-local.json
+cmp results/supplement.json supplement-local.json
 ```
 
-Both modes reported `"status": "PASS"` on Python 3.8.10, 3.9.6 and 3.12.14. All six runs produced byte-identical standard output. Its SHA-256, including the final newline, is `3cdce1f18005298b56d76b6675dfaa7251acaf9936fd1ca914dff884a4bbe20a`.
+Run the same commands with `-O` after `python3` to compare optimized execution. On macOS with CPython 3.12.14 the files from both modes were byte-identical. Source digests include line endings. The code uses the Python standard library. The mixed solver reads `resource.getrusage` and checks a peak below 150 MiB in its own process. Use macOS or Linux for this check. Memory readings are environment-dependent. The detailed recount in `audit_index.py` is deliberately more expensive than recognition.
 
-All 33 negative controls were rejected. The AST counts were `0/0/0/0` for calls named `eval`, `exec`, `compile` or `__import__` combined, `pass` statements, assertions and exception handlers, in that order. The JSON count pairs use the order `[NO, YES]`.
+Use `shasum -a 256 -c SHA256SUMS.txt` to check the files as distributed, before recompiling the manuscript. PDF metadata can differ on a later build.
 
-| Comparison | Cases | Yes | No |
-| --- | ---: | ---: | ---: |
-| Unrooted decisions and extensions against binary topologies | 104,768 | 27,052 | 77,716 |
-| Five-row reduced families with up to two prescriptions, included above | 57,344 | 3,036 | 54,308 |
-| All six-row triple families against matchings | 1,048,576 | 52,276 | 996,300 |
-| Pre-gain pins against directed topologies | 12,774 | 8,719 | 4,055 |
-| Post-loss pins against directed topologies | 12,774 | 7,413 | 5,361 |
-| Mixed event-set search against directed topologies | 3,000 | 1,921 | 1,079 |
-| Reduced formulas against exhaustive event-set search | 170 | 166 | 4 |
-| Single-variable clause with fixed orientation and path positions | 128 | 38 | 90 |
+## Four base suites
 
-The forcing test covered 335,922 disjoint-piece and oriented-split combinations on one to seven rows, including 131,616 four-crossings. It found no discrepancy. All 1,216 trees constructed from assignments and chosen true positions passed event and cell replay and assignment decoding.
+[The base runner](scripts/verify_all.py) audits its source and the four modules and runs each in an isolated interpreter. It requires successful termination, empty standard error and a JSON success record. [Base results](results/base.json) contain the full counts, source hashes and hashes of the module outputs. Decision pairs are in `[NO, YES]` order.
 
-These suites overlap. The unrooted algorithm comparison replays every accepted tree. The six-row triple comparison independently indexes topologies and matchings. It does not run the constructive algorithm on all 1,048,576 families.
+- [Core](scripts/verify_core.py) compares 104,768 unrooted decisions and extensions, 12,774 instances per one-sided language, 2,614,946 fixed-tree post-loss tests and 3,000 mixed searches. It checks closure, compression, cycle repairs and the reductions. For the constructive cycle row of Table 2, two decisions and four deletion checks per index for lengths 4 through 10 give 210 tests.
+- [Unrooted](scripts/verify_unrooted_linear.py) compares 1,219,494 dense instances with a topology index and 1,049,600 families of zero triples with matching tests on five and six rows. It replays positive witnesses and checks operation charges for the implemented routines.
+- [One-sided and obstructions](scripts/verify_onesided_and_obstructions.py) provides shared closure, scheduling and validation routines. Its three comparison solvers use the same 22,850 inputs per pin direction. The functions `near` and `compact` are comparison algorithms. The two-interval implementation of Section 4 is in the second runner.
+- [Mixed](scripts/verify_mixed_atlas.py) compares four solvers on the same 107,660 inputs. Among the tests is one representative per reachable intersection of topology masks through five rows. Multiple syntactic descriptions can have the same mask. The runner also tests ordered projections, one-row restrictions, updated queries and both one-pin constructions.
+
+## Supplementary tests
+
+[The supplementary runner](scripts/verify_supplement.py) runs each of the following programs in its own process and records the program digest and output in [supplementary results](results/supplement.json). A single script can also be run directly with the same Python flags.
+
+| Program | What is checked |
+| --- | --- |
+| [Clade extensions](scripts/check_extensions.py) | 243,766 individual prescriptions on feasible branches, four through six rows. Each output line lists the row count, mode, number of branches and `[NO, YES]`. These tests reuse the mixed topology index. |
+| [Bipartition oracle](scripts/adversarial.py) | Recursively enumerates binary hierarchies by root bipartitions. It tries loss supersets and pairs of zero sides on those hierarchies. It checks 5,930 instances in each of three categories and 143,533 clade queries on sampled branches, testing at most 20 branches per sampled order instance. |
+| [Two-interval algorithm](scripts/linear_directed.py) | Constructs the outgroup order, projects endpoints, traverses a labeled graph and maintains component indicators. It replaces the one-sided solver callback only in its own process, using the same 45,700 base inputs and replaying accepted witnesses. |
+| [Additional one-sided tests](scripts/test_linear.py) | 9,000 comparisons with the bipartition oracle, 540 planted inputs, 24 structured cases through 257 rows and 2,300 first-index comparisons. |
+| [Forest coverage](scripts/check_forests.py) | Enumerates 1,441 labeled forests in total for one through five marks and checks 130,935 laminar tuples on four rows, including equal sets. |
+| [Forest solver](scripts/forest_solver.py) | Enumerates parent maps, uses the mixed fixed-point and projection routines and replays solutions. The 3,000 comparisons cover at most two exceptional post-loss columns or three exceptional pre-gain columns. |
+| [Private rows and weights](scripts/check_caps.py) | Enumerates 7,767 antichains on two through five rows, including empty families, and samples 6,300 further families. Checks private rows, deletion, the covering-pair exception, the sharp example and 137,947 arity inequalities. |
+| [Pin-index audit](scripts/audit_index.py) | Repeats the additional one-sided input families and checks 7,006 snapshots by direct counting. The 286,703,891 target checks are internal operations on these repeated inputs. |
+
+The tests overlap. An oracle comparison can reuse a witness validator or a closure routine. The programs provide finite checks, including negative controls and reconstruction. The proofs of correctness and complexity are mathematical arguments in the manuscript.

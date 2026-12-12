@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "adversarial": {
+      "output": [
+        "4 {'structured yes': 689, 'sparse yes': 689, 'row_dp yes': 689, 'kP yes': 165, 'clade kP yes': 2146, 'clade kP no': 2334, 'rF yes': 184, 'clade rF yes': 1315, 'structured no': 111, 'sparse no': 111, 'row_dp no': 111, 'clade rF no': 525, 'kF yes': 128, 'clade kF yes': 3372, 'clade kF no': 3558, 'rF no': 14, 'kP no': 18, 'rP yes': 193, 'clade rP no': 542, 'clade rP yes': 1388, 'kF no': 16, 'rP no': 9, 'directed 2 False': 50, 'directed 3 False': 84, 'directed 2 True': 350, 'directed 3 True': 316, 'unrooted yes': 800}",
+        "5 {'structured yes': 1934, 'sparse yes': 1934, 'row_dp yes': 1934, 'kP yes': 460, 'clade kP yes': 9465, 'clade kP no': 12715, 'rF yes': 532, 'clade rF yes': 6651, 'structured no': 466, 'sparse no': 466, 'row_dp no': 466, 'clade rF no': 3889, 'kF yes': 342, 'clade kF yes': 19234, 'clade kF no': 18321, 'rF no': 46, 'kP no': 81, 'rP yes': 552, 'clade rP no': 3488, 'clade rP yes': 7417, 'kF no': 49, 'rP no': 40, 'directed 2 False': 215, 'directed 3 False': 319, 'directed 2 True': 985, 'directed 3 True': 881, 'unrooted yes': 2330, 'unrooted no': 70}",
+        "6 {'structured yes': 3270, 'sparse yes': 3270, 'row_dp yes': 3270, 'kP yes': 767, 'clade kP yes': 12562, 'clade kP no': 17586, 'rF yes': 914, 'clade rF yes': 9543, 'structured no': 930, 'sparse no': 930, 'row_dp no': 930, 'clade rF no': 5792, 'kF yes': 546, 'clade kF yes': 25640, 'clade kF no': 26922, 'rF no': 115, 'kP no': 164, 'rP yes': 943, 'clade rP no': 5474, 'clade rP yes': 10380, 'kF no': 90, 'rP no': 86, 'directed 2 False': 469, 'directed 3 False': 631, 'directed 2 True': 1631, 'directed 3 True': 1469, 'unrooted yes': 3851, 'unrooted no': 349}",
+        "7 {'structured yes': 4218, 'sparse yes': 4218, 'row_dp yes': 4218, 'kP yes': 986, 'clade kP yes': 14385, 'clade kP no': 21249, 'rF yes': 1173, 'clade rF yes': 11374, 'structured no': 1282, 'sparse no': 1282, 'row_dp no': 1282, 'clade rF no': 7409, 'kF yes': 678, 'clade kF yes': 29040, 'clade kF no': 32723, 'rF no': 177, 'kP no': 220, 'rP yes': 1249, 'clade rP no': 7284, 'clade rP yes': 12605, 'kF no': 119, 'rP no': 133, 'directed 2 False': 692, 'directed 3 False': 882, 'directed 2 True': 2058, 'directed 3 True': 1868, 'unrooted yes': 4817, 'unrooted no': 683}",
+        "8 {'structured yes': 4512, 'sparse yes': 4512, 'row_dp yes': 4512, 'kP yes': 1057, 'clade kP yes': 14939, 'clade kP no': 22410, 'rF yes': 1271, 'clade rF yes': 12052, 'structured no': 1418, 'sparse no': 1418, 'row_dp no': 1418, 'clade rF no': 8065, 'kF yes': 710, 'clade kF yes': 30286, 'clade kF no': 34679, 'rF no': 192, 'kP no': 249, 'rP yes': 1338, 'clade rP no': 7938, 'clade rP yes': 13164, 'kF no': 129, 'rP no': 149, 'directed 2 False': 761, 'directed 3 False': 967, 'directed 2 True': 2204, 'directed 3 True': 1998, 'unrooted yes': 5101, 'unrooted no': 829}",
+        "{\"clade kF no\": 34679, \"clade kF yes\": 30286, \"clade kP no\": 22410, \"clade kP yes\": 14939, \"clade rF no\": 8065, \"clade rF yes\": 12052, \"clade rP no\": 7938, \"clade rP yes\": 13164, \"directed 2 False\": 761, \"directed 2 True\": 2204, \"directed 3 False\": 967, \"directed 3 True\": 1998, \"kF no\": 129, \"kF yes\": 710, \"kP no\": 249, \"kP yes\": 1057, \"rF no\": 192, \"rF yes\": 1271, \"rP no\": 149, \"rP yes\": 1338, \"row_dp no\": 1418, \"row_dp yes\": 4512, \"sparse no\": 1418, \"sparse yes\": 4512, \"structured no\": 1418, \"structured yes\": 4512, \"unrooted no\": 829, \"unrooted yes\": 5101}"
+      ],
+      "sha256": "9c8031d4f467b6f5d71493370589da6da3f8fe4bde39650ef04f17e46667fb0b"
+    },
+    "audit_index": {
+      "output": [
+        "{'tables': 7006, 'lane counts': 286630360, 'external target tests': 286703891}"
+      ],
+      "sha256": "384dba82e58971d3ef321bbf3da8fe5dfc01aebac35dbb104807ffb501a8798b"
+    },
+    "check_caps": {
+      "output": [
+        "{'exhaustive n=2': 4, 'omitting a row': 27103, 'private rows and deletions': 19989, 'exhaustive n=3': 18, 'shortcut, not subject to cap': 10005, 'exhaustive n=4': 166, 'covering, no shortcut': 4166, 'cap attained, possibly repeated': 249, 'explicit tight example': 1, 'exhaustive n=5': 7579, 'sampled n=6': 2100, 'sampled n=7': 2100, 'sampled n=8': 2100, 'arity inequalities': 137947}"
+      ],
+      "sha256": "d282c57899bf15690ccbfdfd47f24fe7769355b7b1e7cdc03b12e9aee52c252c"
+    },
+    "check_extensions": {
+      "output": [
+        "4 kF 1128 [4622, 6658]",
+        "4 kP 865 [4226, 4424]",
+        "4 rP 500 [1124, 3876]",
+        "4 rF 500 [2123, 2877]",
+        "5 kF 857 [10246, 11179]",
+        "5 kP 803 [11182, 8893]",
+        "5 rP 500 [3744, 8756]",
+        "5 rF 500 [6439, 6061]",
+        "6 kF 840 [23813, 23227]",
+        "6 kP 791 [26237, 18059]",
+        "6 rP 500 [9262, 18738]",
+        "6 rF 500 [15783, 12217]"
+      ],
+      "sha256": "31b52e6475a7088c4247eb36d8da9bf66fc6c3fd9d2e44ff0ee7dd01d22795d2"
+    },
+    "check_forests": {
+      "output": [
+        "{'labelled forests': 1441, 'laminar tuples including ties': 130935}"
+      ],
+      "sha256": "dd08540c50d34e0fd1c105f0f23535f526d77cdd2f9e89cacd23740a09d9b7d4"
+    },
+    "forest_solver": {
+      "output": [
+        "{'kP True': 1389, 'kP False': 111, 'kF True': 1350, 'kF False': 150}"
+      ],
+      "sha256": "2af70119845fdbf96f9f8685b2d4caf8d202a3fa9a1a6b9bf8e97eb6ce7761b1"
+    },
+    "linear_directed": {
+      "output": [
+        "{'pre': {'exhaustive': [596, 16244], 'seeded': [2753, 2047], 'planted': [0, 1200], 'boundary': [1, 9]}, 'post': {'exhaustive': [1375, 15465], 'seeded': [3453, 1347], 'planted': [0, 1200], 'boundary': [1, 9]}}",
+        "{'layouts': 47078, 'short': 1709, 'last singleton': 3366, 'last covers several': 145, 'closed pair': 4391, 'max touched': 3, 'old groups touched': 812, 'narrow': 11557, 'packed removals': 526}"
+      ],
+      "sha256": "e2bfcc446a7f1f30647a31fcd4d7fb5bef0f41e6dd71e0ffe863dd4d2683b001"
+    },
+    "test_linear": {
+      "output": [
+        "Counter({'recursive topologies True': 7230, 'recursive topologies False': 1770})",
+        "Counter({'recursive topologies True': 7230, 'range assignments': 2300, 'recursive topologies False': 1770, 'planted True': 540, 'chain True': 6, 'cycle False': 6, 'interval path True': 6, 'interval obstruction False': 6}) Counter({'layouts': 21047, 'packed removals': 11150, 'old groups touched': 8942, 'narrow': 7861, 'closed pair': 5784, 'last singleton': 4548, 'short': 2177, 'last covers several': 756, 'max touched': 3})"
+      ],
+      "sha256": "d90ed673af6d1bb86e1879a47fe3be3ff6c0844a9f9f152d4f6d0790b7e935ce"
+    }
+  },
+  "status": "PASS"
+}

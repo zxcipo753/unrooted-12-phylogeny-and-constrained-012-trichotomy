@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying preprint when using these results or the verification program."
-title: "Unrooted Binary (1,2)-Phylogeny in Polynomial Time and the Complexity Trichotomy of Constrained Persistent Phylogeny"
+message: "Please cite this preprint when using the results or algorithms."
+title: "Linear-Time Unrooted Binary (1,2)-Phylogeny and a Trichotomy for Constrained Persistent Phylogeny"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -9,19 +9,23 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
-date-released: 2026-12-12
+version: "2.0.0"
+doi: "10.5281/zenodo.25128855"
 repository-code: "https://github.com/zxcipo753/unrooted-12-phylogeny-and-constrained-012-trichotomy"
+date-released: "2026-12-13"
+license: CC-BY-4.0
 keywords:
   - binary phylogeny
   - persistent perfect phylogeny
-  - character compatibility
+  - generalized character compatibility
   - compatible splits
   - laminar families
-  - computational complexity
+  - forbidden submatrices
+  - parameterized complexity
+  - Exponential Time Hypothesis
 preferred-citation:
   type: unpublished
-  title: "Unrooted Binary (1,2)-Phylogeny in Polynomial Time and the Complexity Trichotomy of Constrained Persistent Phylogeny"
+  title: "Linear-Time Unrooted Binary (1,2)-Phylogeny and a Trichotomy for Constrained Persistent Phylogeny"
   authors:
     - family-names: Peng
       given-names: Qian
@@ -33,4 +37,5 @@ preferred-citation:
   year: 2026
   month: 12
   notes: "Preprint"
-  url: "https://github.com/zxcipo753/unrooted-12-phylogeny-and-constrained-012-trichotomy"
+  doi: "10.5281/zenodo.25128855"
+  url: "https://doi.org/10.5281/zenodo.25128855"
