@@ -1,0 +1,29 @@
+{
+  "title": "Unrooted Binary (1,2)-Phylogeny in Polynomial Time and the Complexity Trichotomy of Constrained Persistent Phylogeny",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-12",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "<p>For an n by m binary matrix, we decide in O(n<sup>4</sup>m) time whether a common unrooted tree realizes each character with at most one connected region of ones and at most two regions of zeros. An extension theorem for prescribed splits yields a deterministic construction with at most 2m edges and explicit vertex labels. When each column has three zeros, feasibility is equivalent to the existence of a matching of row pairs that hits every zero triple.</p><p>In directed persistent phylogeny, a zero may be pinned to the state before a gain or to the state after a loss. When only one type of pin is available, either choice admits a constructive O(n<sup>3</sup>m<sup>3</sup>)-time algorithm. The two cases use a lowest common ancestor and a branch graft, respectively. All three polynomial algorithms use O(n<sup>2</sup> + nm) space. Allowing both types of pins makes recognition NP-complete even with nonempty supports and at most one pre-gain and two post-loss pins per column.</p>",
+  "keywords": [
+    "binary phylogeny",
+    "persistent perfect phylogeny",
+    "character compatibility",
+    "compatible splits",
+    "laminar families",
+    "computational complexity"
+  ],
+  "language": "eng"
+}

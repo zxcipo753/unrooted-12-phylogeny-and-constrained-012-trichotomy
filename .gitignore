@@ -1,0 +1,8 @@
+*_LOCAL_ONLY*
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+.DS_Store
+__pycache__/

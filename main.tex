@@ -1,0 +1,1263 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cols}{\mathcal{F}}
+\newcommand{\req}{\mathcal{Q}}
+\newcommand{\hier}{\mathcal{H}}
+\newcommand{\close}{\operatorname{SplitClose}}
+\newcommand{\NP}{\mathbf{NP}}
+\newcommand{\PT}{\mathbf{P}}
+\newcommand{\loss}{\mathcal{R}}
+\newcommand{\sat}{\textsc{3-Sat}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Unrooted Binary (1,2)-Phylogeny in Polynomial Time and the Complexity Trichotomy of Constrained Persistent Phylogeny}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a deterministic $O(n^4m)$-time algorithm for deciding whether
+an $n\times m$ binary matrix admits an unrooted phylogeny in which each
+character has at most one connected region of ones and at most two of
+zeros. The algorithm constructs a labeled tree with at most $2m$ edges.
+Its main ingredient is an extension theorem for prescribed splits.
+Whenever both sides of a split contain both states, the split forces a
+partition of the zeros. On a feasible matrix, these implications detect
+every obstruction to imposing additional splits. For rooted persistent
+phylogenies we distinguish zeros before a gain from zeros after a loss.
+Allowing prescribed zeros of either one type alone gives a constructive
+$O(n^3m^3)$-time algorithm. Allowing both types makes recognition
+$\NP$-complete, even with nonempty supports and at most one pre-gain
+and two post-loss prescriptions per character. All three algorithms use
+$O(n^2+nm)$ space.
+\end{abstract}
+
+\section{Introduction and main results}
+
+An observed zero can have two histories. A character may never have
+been acquired along the path to the observation, or it may have been
+acquired and then lost. On an unrooted tree even the choice of which
+zero region, if any, contains the ancestor is open. We study how the
+complexity of finding a common tree depends on the information given
+about these regions.
+
+\paragraph{The unrooted problem.}
+Let $U$ be the row set of an $n\times m$ binary matrix, with $|U|=n$.
+For each column $i$ of the list $\cols$, let $S_i$ be its support
+(the rows with a one) and $Z_i=U\setminus S_i$ its zero set.
+A witness is a nonempty finite unrooted tree $T$, a label in
+$\{0,1\}^m$ at each vertex, and a map from $U$ to vertices with the
+specified row labels. Placements may be internal or coincident.
+In each coordinate the vertices labeled one must induce at most one
+connected component and those labeled zero at most two. An absent state
+has zero components. Ancestral vectors are arbitrary, and there is no
+specified root vector or outgroup.
+
+This is the binary $(1,2)$ part of the open question of Goldberg,
+Goldberg, Phillips, Sweedyk and
+Warnow~\cite[Section~7(iii)]{goldberg}, with the tighter bound assigned
+to state one in their general vertex-labeled tree model allowing
+arbitrary ancestral vectors and prescribing no root. The bounds are
+state specific; the symmetric $(2,2)$ question and the restricted
+variant permitting only observed species vectors at vertices are outside
+our scope.
+We count word operations, with words large enough for indices, and
+state the resource bounds for $n,m\geq 1$.
+
+\begin{theorem}[Unrooted recognition]\label{thm:unrooted}
+Unrooted binary $(1,2)$-phylogeny belongs to $\PT$. A deterministic
+algorithm takes $O(n^4m)$ time and $O(n^2+nm)$ space to decide feasibility
+and, on acceptance, return a tree with at most $2m$ edges, all vertex
+labels and all row placements.
+\end{theorem}
+
+\paragraph{The directed problem.}
+In constrained directed $0\to1\to2$ persistent phylogeny the root has
+the all-zero vector. Throughout the tree each column has at most one
+gain $0\to1$ and at most one loss $1\to2$, with the loss below its gain.
+States are inherited between events. The binary observation is one
+exactly in state~1. The same placement conventions apply. For each $i$
+the input specifies pairwise disjoint sets $S_i,P_i,F_i\subseteq U$.
+A row in $S_i$ requires state~1, a row in $P_i$ requires state~2
+(a \emph{post-loss pin}), and a row in $F_i$ requires state~0
+(a \emph{pre-gain pin}). Every other row allows $\{0,2\}$.
+This distinction applies even when $S_i$ is empty. The character
+states follow a path, while the phylogeny itself can branch.
+
+\begin{theorem}[Directed trichotomy]\label{thm:directed}
+The following classification holds when free zeros are allowed and the
+available types of pins are specified for the whole instance.
+\begin{center}
+\normalfont\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Pins allowed & Cell domains & Decision & Constructive time \\
+\midrule
+Pre-gain only & $\{1\},\{0\},\{0,2\}$ & $\PT$ & $O(n^3m^3)$ \\
+Post-loss only & $\{1\},\{2\},\{0,2\}$ & $\PT$ & $O(n^3m^3)$ \\
+Both types & $\{1\},\{0\},\{2\},\{0,2\}$ & $\NP$-complete & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both polynomial algorithms are deterministic, use $O(n^2+nm)$ space
+and return a tree with at most $2m$ single-event edges in a compact
+encoding. Hardness holds even when every column satisfies
+$S_i\ne\varnothing$, $|F_i|\leq 1$ and $|P_i|\leq 2$.
+\end{theorem}
+
+\paragraph{Relation to previous work.}
+Generalized character compatibility permits sets of states at
+observations~\cite{benham1995cpm,benham}. Ma\v{n}uch, Patterson and
+Gupta studied the cladistic problem for nonbranching character
+trees~\cite{manuch2009,manuch2011}; see also Patterson's complete
+classification for $0\to1\to2$~\cite[Table~5.1]{patterson2012}.
+In that numbering for arbitrary branching phylogenies, the three rows of
+Theorem~\ref{thm:directed} correspond to Cases~6(c), 8(c) and~9(c),
+whose unpinned intersection is Case~5(c).
+(For arbitrary trees, fixing the root at the all-zero vector entails no
+loss of generality: any witness with a different root vector can be
+extended by prepending a common stem advancing each coordinate from $0$
+to that root vector without adding observations or changing pin counts.)
+In this language a prohibition on persistence at a particular zero
+deletes state~2 from its domain.
+Thus $P_i=\varnothing$ for all $i$ gives exactly the constrained
+persistent perfect phylogeny problem (CP-PP) of Bonizzoni, Carrieri,
+Della Vedova and Trucco~\cite{bonizzoni2014}, i.e., Case~6(c).
+Their polynomial algorithm for CP-PP requires an edgeless conflict
+graph, in which no pair of columns exhibits all four binary patterns;
+they also gave a fixed-parameter algorithm in the number $m$ of
+characters~\cite{bonizzoni2014}.
+The first row of Theorem~\ref{thm:directed} removes the conflict
+restriction, and the second row settles the dual post-loss language
+Case~8(c).
+Allowing both types of pins yields the four-domain Benham--Kannan--Warnow
+case~\cite{benham1995cpm}, Case~9(c).
+Earlier complexity results established $\NP$-completeness on three
+states when a full wildcard $\{0,1,2\}$ is permitted~\cite{benham},
+polynomial recognition on a single branch~\cite{manuch2009}, and
+$\NP$-completeness when the phylogeny must be a path~\cite{manuch2011},
+leaving arbitrary trees open~\cite[Table~5.1]{patterson2012}.
+The last row of Theorem~\ref{thm:directed} proves $\NP$-completeness for
+arbitrary branching phylogenies without a full wildcard, even with
+$S_i\ne\varnothing$, $|F_i|\leq 1$ and $|P_i|\leq 2$.
+
+With both pin sets empty one obtains ordinary rooted persistent
+phylogeny, also called 1-Dollo phylogeny. Approaches include completion
+of a matrix of paired gain and loss columns~\cite{bonizzoni2012},
+colored graphs~\cite{bonizzoni2017}, galled trees and integer
+programming~\cite{gusfield}, and the combinatorial algorithm
+Dolphyin~\cite{dolphyin}. Bonizzoni, Della Vedova, Soto Gomez and Trucco
+studied recognition for maximal graphs~\cite{bonizzoni2025nc} and
+proposed a polynomial algorithm for the general unpinned
+problem~\cite{bonizzoni2025arx}. The laminar closure method of Peng and
+Wu~\cite[Sections~2--5]{peng2026dollo} supplies the starting point for
+our projection argument and the directed component algorithm.
+We give the proofs here from the definitions.
+
+\paragraph{Why the extensions differ.}
+In the rooted problem, descendant sets are nested or disjoint.
+One can seek a gain spanning a connected component of the data.
+Orienting unrooted splits away from a row $r$ gives a similar set
+system, but $r$ merely names the sides. It imposes no bound on losses
+through its choice as an orientation point. In particular, when $r$
+carries a one, both zero regions can lie below it. A projection at a
+node $H$ must retain a representative of the outside branch
+$U\setminus H$ as well as one from each child. The local choice that
+replaces a spanning gain is a union of two children. Binary refinement
+guarantees such a choice at every multifurcation of a feasible hierarchy.
+Remembering failed pairs limits the entire search to $O(n^2)$ trials.
+
+For directed histories the difficulty is to replace a block of rows
+by one representative that retains every pin in the block.
+A lowest common ancestor retains pre-gain pins. To retain post-loss
+pins we graft a branch between vertices with identical binary profiles.
+These operations lead to a common algorithm for the two one-sided
+languages. Four rows suffice to defeat the extension property for mixed
+pins. A separate reduction exploits the order imposed by the two kinds
+of pins along one root path.
+
+\section{Splits and the exact unrooted criterion}\label{sec:splits}
+
+Write $[D]$ for the unordered split $D\mid U\setminus D$. Both parts
+are called sides. Include the formal split $[\varnothing]=[U]$ freely.
+Two splits are \emph{compatible} if at least one of the four intersections
+of their sides is empty. A system is compatible if its splits are
+pairwise compatible. Repetitions have no effect.
+
+For prescribed splits $\req$, write $\Psi(\cols,\req)$ if a compatible
+system contains $\req$ and has, for each column, two sides $X_i,Y_i$
+satisfying
+\begin{equation}\label{eq:parts}
+             Z_i=X_i\mathbin{\dot\cup}Y_i .
+\end{equation}
+Either side may be empty. Prescriptions apply to the system before
+discarding edges unused by the characters. A tree \emph{displays} a
+nonformal split if the components obtained by cutting one edge carry
+its two sides.
+
+\begin{lemma}[Realization of splits]\label{lem:realize}
+A compatible system of nonformal splits is displayed by a tree carrying
+the rows, with one edge per distinct split.
+\end{lemma}
+
+\begin{proof}
+For the empty system use a single vertex. Otherwise choose $r\in U$
+and name each split by the side avoiding $r$. For two names, the
+intersection of their complements contains $r$. Compatibility therefore
+says precisely that the names are disjoint or nested. We call a family
+with this property \emph{laminar}.
+
+Make a vertex for each distinct name and add a top vertex. Join each
+name to its least strict superset among the names, or to the top if
+there is none. The strict supersets form a chain since the name is
+nonempty. Thus parents are unique, and every upward path ends at the
+top. Place each row at the least name containing it, or at the top if
+none contains it. The rows below the incoming edge of each name are
+exactly its members.
+\end{proof}
+
+\begin{lemma}[Split criterion]\label{lem:criterion}
+An unrooted witness exists exactly when $\Psi(\cols,\varnothing)$
+holds. In this case at most $2m$ edges suffice.
+\end{lemma}
+
+\begin{proof}
+The edge splits of a witness are compatible. Cutting two distinct edges
+leaves two end regions facing away from one another, whose row sets are
+disjoint. In a nonconstant column the vertices labeled one form a
+nonempty connected subtree. Each component of its complement attaches
+by exactly one edge, since the tree is connected and acyclic. Its rows
+therefore form a side, possibly empty. There are at most two such
+components, giving~\eqref{eq:parts}. For $S_i=U$ use
+$(\varnothing,\varnothing)$ and for $S_i=\varnothing$ use
+$(U,\varnothing)$ regardless of any unobserved labels.
+
+Conversely, retain the distinct nonformal splits used
+in~\eqref{eq:parts} for nonconstant columns and apply
+Lemma~\ref{lem:realize}. Label constant columns uniformly. In each
+other column delete the edges for the nonempty parts. For one part
+we can label its side zero and the other side one. For two parts the
+edges are distinct, since the parts are disjoint, nonempty and do not
+cover $U$. The cuts give two end regions and a middle region.
+If exactly one selected side contains the middle, it contains the
+other selected side, contradicting disjointness of their nonempty row
+sets. If both contain the middle, their union covers the tree,
+contradicting $S_i\ne\varnothing$. Hence the selected sides are exactly
+the end regions. Label them zero and the connected middle one.
+
+The assignments for all columns coexist on the same tree. Each column
+uses at most two edges, giving the bound. To display additional
+prescribed splits one may apply the same labeling argument before
+discarding any unused edges.
+\end{proof}
+
+For $n=0$ a single vertex suffices and all parts are empty. For $n=1$
+every column is constant. For $m=0$ all rows can share a vertex with
+the empty vector. Duplicate rows and duplicate columns are allowed.
+When a proof needs distinct leaves, we may attach a pendant copy of
+the label at each row placement. The output bound uses the original
+placement convention.
+
+\section{Four-crossing and extension of prescribed splits}\label{sec:extension}
+
+A split $[D]$ \emph{four-crosses} column $i$ if each side contains
+a zero and a one. Equivalently, $[D]$ and $[Z_i]$ are incompatible.
+The latter split need not be present in a witness.
+
+\begin{lemma}[Forcing]\label{lem:force}
+If $[D]$ four-crosses $i$, then every realization of~\eqref{eq:parts}
+compatible with $[D]$ has, up to exchange,
+\begin{equation}\label{eq:force}
+             X_i=D\cap Z_i,\qquad Y_i=Z_i\setminus D .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A part meeting both sides of $[D]$ would have to contain one side
+in full by compatibility. Both sides contain a one. Thus each part
+lies on one side, and each side needs a part because it contains a zero.
+\end{proof}
+
+\paragraph{Closure.}
+Start $\close(\cols,\req)$ by inserting the prescriptions. At every
+insertion ignore duplicates, reject incompatibility with any current
+split and queue each genuinely new split. Test every queued split
+against all columns. At a four-crossing insert the splits of both
+parts in~\eqref{eq:force}. Return the system when the queue empties.
+Induction using Lemma~\ref{lem:force} shows that every insertion is
+necessary in any extension.
+
+For $n\geq2$ fix $r\in U$ and put $V=U\setminus\{r\}$. Orient names
+away from $r$. We may always add $V$ and its singletons, the names of
+the pendant splits. They are compatible with every split and never
+four-cross a column. The nonempty names form an inclusion tree rooted
+at $V$. Its leaves are the $n-1$ singletons, and the children of each
+internal node partition that node because all singletons are present.
+Each internal node has at least two children. With $I$ internal nodes
+there are $I+n-2\geq 2I$ edges, so the tree has at most $2n-3$ nodes.
+This bounds every compatible list of distinct nonformal splits and
+proves termination of closure.
+
+\begin{lemma}[Location of a missing split]\label{lem:location}
+Suppose a compatible system $\hier$ contains all pendant splits.
+A nonformal split compatible with $\hier$ but absent from it groups
+children at a unique node. Specifically, if $C$ is its name, then at
+the least node $H$ containing $C$ it is a union of at least two and
+fewer than all children of $H$.
+\end{lemma}
+
+\begin{proof}
+The containers of $C$ form a chain including $V$, and $C\subsetneq H$.
+Any child meeting $C$ is contained in $C$ by laminarity and the
+minimality of $H$. The children partition $H$, and $C$ is neither a
+child nor $H$. At a strict ancestor it lies in just one child, proving
+uniqueness.
+\end{proof}
+
+At a node $H$ with children $H_1,\ldots,H_d$, the \emph{branch blocks}
+are $H_1,\ldots,H_d,U\setminus H$. Even at $V$ there is an outside
+block, namely $\{r\}$. If the name of the missing split is $S_i$,
+then the zeros include this entire outside block. Omitting it would
+lose precisely the information needed to recover the two zero parts.
+
+\begin{theorem}[Unrooted extension]\label{thm:extension}
+For every list of columns and every system of prescribed splits,
+\begin{equation}\label{eq:extension}
+ \Psi(\cols,\req)\quad\Longleftrightarrow\quad
+ \Psi(\cols,\varnothing)\ \text{and}\ \close(\cols,\req)
+ \text{ succeeds}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For necessity forget the prescriptions and use Lemma~\ref{lem:force}.
+For sufficiency the assertion is immediate with at most one row.
+Fix an unconstrained witness to~\eqref{eq:parts} and let $\hier$ be
+the successful closure with the formal and pendant splits included.
+
+If a column four-crosses a member of $\hier$, use~\eqref{eq:force}
+for any one such member. Both resulting splits belong to $\hier$.
+They are compatible with every other crossing member, so
+Lemma~\ref{lem:force} gives the same unordered pair for each.
+For any remaining column with $[Z_i]\in\hier$ use $(Z_i,\varnothing)$.
+
+Every split $[Z_i]$ still to be treated is compatible with $\hier$ and
+absent from it. Assign its column to the node $H$ of
+Lemma~\ref{lem:location}, using the name $Z_i$ or $S_i$ according to
+which avoids $r$. Both $Z_i$ and $S_i$ are unions of branch blocks at
+$H$. We now construct all parts assigned to a given node simultaneously.
+
+Choose one row in each branch block at $H$, let $R_H$ be the set of
+these representatives and let $\rho_H:U\to R_H$ send each row to its
+representative. Restrict the fixed witness to $R_H$ by intersecting
+every side with $R_H$. Empty intersections of sides remain empty, so
+compatibility persists, as do the disjoint unions in~\eqref{eq:parts}.
+For all columns assigned to $H$, replace each restricted side $E$ by
+$\rho_H^{-1}(E)$. Inverse images preserve complements, intersections
+and disjoint unions. In particular the new parts for $i$ have union
+$\rho_H^{-1}(Z_i\cap R_H)=Z_i$, since each block is monochromatic
+in $i$. The use of one map for this entire group preserves mutual
+compatibility.
+
+Orient the expanded splits away from $r$. Each nonempty name is a
+union of children of $H$, because the outside block containing $r$
+is indivisible. It is therefore compatible with the old hierarchy.
+At disjoint nodes the new names are disjoint. At a strict descendant
+they lie within a single child of the ancestor, and any new name at
+the ancestor contains that child or misses it entirely. Combining the
+expansions with $\hier$ now gives the required system.
+\end{proof}
+
+\section{Choosing splits and constructing the unrooted tree}\label{sec:algorithm}
+
+Closure alone cannot decide feasibility. With empty prescriptions it
+has no initial four-crossing, whatever the matrix. Theorem~\ref{thm:extension}
+instead lets us test refinements without first finding an unconstrained
+witness. The next lemma limits the choices we need to test.
+
+\begin{lemma}[Pair choice]\label{lem:pair}
+Suppose a hierarchy containing $V$ and its singletons extends to a
+system satisfying~\eqref{eq:parts}. At any node $H$ with at least
+three children there is such an extension displaying the union of
+two of those children.
+\end{lemma}
+
+\begin{proof}
+Take an extending system and refine its oriented inclusion tree to a
+binary tree. Repeatedly grouping two children at a node of arity above
+two preserves laminarity and retains every chosen zero side. Below
+$H$ contract each of its original child subtrees to a leaf. The old
+children partition $H$, so the contracted tree is binary and has at
+least three leaves. An internal vertex of greatest depth has two leaf
+children. It lies strictly below $H$, and its name before contraction
+was the union of the corresponding original children.
+\end{proof}
+
+\paragraph{Algorithm.}
+Break ties by row order and insertion order. Give committed names
+permanent indices and maintain a table of failed unordered pairs of
+indices.
+\begin{enumerate}
+\item Close the pendant splits together with any prescriptions. Reject
+on failure. Start with an empty failure table.
+\item If the inclusion tree is binary, go to step~4. Otherwise choose
+a node with at least three children.
+\item For each pair of these children absent from the table, try
+closing the current system with the split named by their union.
+Record each failure. On the first success commit the entire new closure
+and return to step~2. If no pair succeeds, reject.
+\item For each column with a four-crossing use~\eqref{eq:force}.
+For every other column use $(Z_i,\varnothing)$. Construct the labeled
+tree of Lemma~\ref{lem:criterion}.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unrooted}]
+The boundary cases were treated in Section~\ref{sec:splits}.
+Suppose first that the current requirements are feasible.
+Lemma~\ref{lem:pair} supplies a pair at the chosen node whose trial
+must pass by necessity of closure. No pair recorded as failed can
+work later, since the requirements only grow. Conversely,
+Theorem~\ref{thm:extension} ensures that \emph{every} passing trial
+preserves feasibility. Indeed, a current witness gives unconstrained
+feasibility, and the trial imposes all the current requirements as
+well as the new split. Thus a feasible instance cannot be rejected.
+
+Every successful trial adds a distinct split, so the size bound gives
+termination. At a binary hierarchy a compatible missing nonformal split
+would contradict Lemma~\ref{lem:location}. Hence each column with no
+four-crossing has $[Z_i]$ available, and each four-crossing already
+has its two parts by closure. Step~4 gives an actual witness whenever
+it is reached, proving soundness without assuming initial feasibility.
+
+\smallskip
+\noindent\emph{Counting trials.}
+Represent sets by incidence vectors. Inclusion and split compatibility
+each cost $O(n)$ time. Reconstructing parents by pairwise inclusion
+tests and cardinalities costs $O(n^3)$ at each of $O(n)$ stages.
+Enumerating candidate pairs costs $O(n^3)$ over all stages. There are
+only $O(n)$ permanent indices in total. A failed pair is never tried
+again, and after a success its two names can never again be siblings
+at a node of arity at least three. Their union remains a node with
+exactly those two children. Consequently there are $O(n^2)$ trials
+over the entire run.
+
+\smallskip
+\noindent\emph{Cost of a trial.}
+Copy the compatible list and check the proposed name in $O(n^2)$
+time. During the scan mark each column at its first four-crossing in
+this trial. Once both forced splits are present, a later four-crossing
+forces exactly the same parts by Lemma~\ref{lem:force} applied to those
+parts and the later split. Thus there are at most $2m$ further
+insertion attempts, including duplicates, each costing $O(n^2)$ by
+comparison with all current names. Testing $O(n)$ splits against $m$
+columns also costs $O(n^2m)$. The initial closure has the same
+propagation bound. If $q$ optional prescriptions are supplied, stream
+them into the initial list in $O(qn^2)$ additional time. The main
+bound is $O(n^4m)$. The lists, temporary copy, parent information and
+failure table occupy $O(n^2)$ words, and the column data occupy
+$O(nm)$ words.
+
+\smallskip
+\noindent\emph{Output.}
+Keep just the used nonformal splits for nonconstant columns. Associate
+to each edge the coordinates for which it was selected. The top vertex
+in Lemma~\ref{lem:realize} carries row $r$. Starting with that vector,
+copy the parent label across each edge and flip exactly the associated
+coordinates. These are precisely the changes in
+Lemma~\ref{lem:criterion}, including when $r$ lies in a zero region.
+There are at most $\min(2n-3,2m)$ edges for $n\geq 2$. Finding the
+selected parts, rebuilding parents, placing rows and writing all
+labels take $O(n^3+n^2m)$ time and $O(n^2+nm)$ space. If unused
+prescriptions must also be displayed, the full hierarchy still has
+at most $2n-3$ edges.
+\end{proof}
+
+\section{Examples and zero triples}\label{sec:examples}
+
+\paragraph{The star criterion.}
+On a star with one leaf per row, a column with center state one has a
+separate zero component for each zero leaf. With center state zero it
+has a separate one component for each one leaf. Thus a star works
+exactly when
+\[
+          |Z_i|\leq 2\quad\text{or}\quad |S_i|\leq 1
+          \qquad\text{for every }i.
+\]
+Use center state one in the first case and zero in the second, choosing
+either when both apply. These are exactly the columns that need only
+formal and pendant splits. In particular, arbitrarily many zeros can
+coexist with just one observed one.
+
+\paragraph{Four rows separate the root conventions.}
+Write $12$ for $\{1,2\}$ and similarly for other short row sets.
+For supports $12,13,24,34$ the star with center $1111$ works.
+Now require an all-zero root. In each column there is a unique entrance
+to its one region and at most one exit, since the root already lies in
+one zero component. The descendant row sets of the corresponding gains
+and losses are laminar, and subtracting the loss from the gain gives
+the support.
+
+The maximal distinct gains cover the rows. Each support lies in one
+such gain, and the four support pairs form a connected graph on the
+rows. Thus there is only one maximal gain set, $1234$. By symmetry
+take it to be the gain for $12$, whose loss is then $34$. The gain
+for $13$ meets $34$ and contains $1$, so contains $134$. It cannot
+also contain $2$, since its loss would then be $24$, crossing $34$.
+It equals $134$. The same argument gives $234$ for the gain of $24$.
+These gains intersect without either containing the other, a
+contradiction. Adding an observed all-zero row to the unrooted matrix
+also destroys feasibility, since one could root at its placement
+and then forget this extra observation.
+
+\paragraph{Two rounds of propagation.}
+On six rows take zero sets $246,235,1345$ and prescribe $[2346]$.
+Only $235$ initially four-crosses the prescription. It forces $[23]$
+and $[5]$, both compatible with $[2346]$. In the second round $[23]$
+forces $[2],[46]$ from $246$ and $[3],[145]$ from $1345$. The splits
+$[46]$ and $[145]$ are incompatible. With no prescription we can use
+\[
+          (246,\varnothing),\qquad (2,35),\qquad (4,135).
+\]
+Indeed $135$ is complementary to $246$, and $35\subseteq135$.
+
+For a successful cascade take zero sets $2456,256,2345$ and prescribe
+$[56]$. The last column forces $[5],[234]$. Then $[234]$ forces
+$[24],[56]$ from the first column and $[2],[56]$ from the second.
+The parts $(24,56),(2,56),(234,5)$ meet all requirements.
+
+\begin{proposition}[Zero triples]\label{prop:triples}
+Suppose $n\geq4$ and $|Z_i|=3$ for every $i$. Unrooted feasibility is
+equivalent to the existence of a matching on $U$ such that each $Z_i$
+contains an entire matched pair.
+\end{proposition}
+
+\begin{proof}
+From a witness take the compatible system of
+Lemma~\ref{lem:criterion}, add pendant splits and refine to a binary
+hierarchy as in Lemma~\ref{lem:pair}. Attach the leaf $r$ above $V$.
+This gives an unrooted binary tree with distinct row leaves, displaying
+all the required splits. If a triple is a single side, its three-leaf
+branch, rooted at the endpoint of the cut, has two sibling leaves.
+Their pair is itself a side. If the triple has two nonempty parts,
+one part already has size two. Two distinct overlapping pairs give
+incompatible splits, since their union has size three and there is a
+row outside it. All distinct pair sides therefore form the desired
+matching.
+
+Conversely the splits of disjoint pairs are compatible, and the third
+row of each triple supplies a pendant side. Equation~\eqref{eq:parts}
+and Lemma~\ref{lem:criterion} apply.
+\end{proof}
+
+For $n=3$ a single pair suffices, and for $n<3$ there are no triples.
+In positional-game and mixed-hypergraph terminology, a matching hitting
+every triple is a pairing strategy for Breaker on a $3$-uniform
+hypergraph, whose polynomial-time recognition is
+known~\cite{csernenszky,hegyhati}. Equivalently, give each pair weight
+equal to the number of columns whose zero triple contains it: a matching
+has weight equal to the number of triples hit, counting multiplicities,
+because no triple contains two disjoint pairs, so feasibility asks
+whether the maximum weight is $m$. Proposition~\ref{prop:triples}
+identifies this matching condition with unrooted $(1,2)$-phylogeny
+feasibility via pair sides, while Theorem~\ref{thm:unrooted} decides
+general inputs directly without invoking a matching algorithm.
+With additional prescribed splits, combine the unconstrained criterion
+with~\eqref{eq:extension}.
+
+\section{Constrained directed persistent phylogeny}\label{sec:directed}
+
+For a directed tree, call the rows below an edge its \emph{clade}.
+A binary zero in column $i$ is post-loss exactly when its path contains
+both events of $i$. This yields a set description that retains the
+distinction between the two types of zeros.
+
+\begin{lemma}[Directed certificate]\label{lem:certificate}
+A directed witness exists if and only if all the sets $A_i,B_i$ can
+be chosen in a single laminar family with
+\begin{equation}\label{eq:certificate}
+       P_i\subseteq B_i\subseteq U\setminus(S_i\cup F_i),
+       \qquad A_i=S_i\cup B_i .
+\end{equation}
+Such a family gives a tree with at most $2m$ single-event edges.
+In particular the directed problem belongs to $\NP$.
+\end{lemma}
+
+\begin{proof}
+Take $A_i$ and $B_i$ to be the clades of the gain and loss of $i$,
+respectively, using the empty set for an absent event. Clades are
+laminar, and states $0,1,2$ occur on $U\setminus A_i$, $A_i\setminus B_i$
+and $B_i$, respectively.
+
+Conversely build the inclusion tree of the distinct nonempty sets,
+placing a new all-zero root above all maximal sets. Here we use the
+sets themselves, without taking complements. Replace the incoming
+edge of each set by a chain of its events, gains before losses.
+Place a row at the bottom of the chain of its least container, or
+at the root if it has none. Its path contains exactly the events
+whose sets contain it. For $B_i\subsetneq A_i$ a nonempty loss is
+below the gain. When $A_i=B_i\ne\varnothing$ both events occur in
+order on one chain. Empty event sets need no edge. Thus every cell
+has an allowed state. The root, parent indices with signed column
+labels for events, and row placements encode the tree. There are at
+most two edges per column, and either this encoding or the family
+in~\eqref{eq:certificate} can be checked in polynomial time.
+\end{proof}
+
+\subsection{Closure and extension for one type of pin}\label{sec:one}
+
+We may prescribe clades $\req$ that must be laminar together with all
+sets in~\eqref{eq:certificate}. They need not themselves carry events.
+Two sets $D,S$ \emph{cross} if $D\cap S$, $D\setminus S$ and
+$S\setminus D$ are all nonempty. In contrast to four-crossing, no
+condition is imposed on the complement of their union.
+
+If $D$ crosses $S_i$, it forces
+\begin{equation}\label{eq:cladeforce}
+              A_i=D\cup S_i,\qquad B_i=D\setminus S_i .
+\end{equation}
+Indeed, $A_i$ meets $D$ and reaches outside it, so contains $D$.
+Thus $B_i$ contains $D\setminus S_i$ and misses $D\cap S_i$.
+It must be contained in $D$ by laminarity, proving both equalities.
+
+For $S_i\ne\varnothing$ there is a second necessary test,
+\begin{equation}\label{eq:pin}
+              S_i\subsetneq D\quad\Longrightarrow\quad P_i\subseteq D .
+\end{equation}
+If a post-loss pin lay outside $D$, the gain would meet $D$ and
+extend outside, hence contain $D$. Its loss would contain
+$D\setminus S_i$ and the outside pin, but miss the nonempty set
+$S_i$ inside $D$. This would cross $D$. The strict inclusion matters
+when $D=S_i$ and the required loss lies elsewhere.
+
+\paragraph{Directed closure.}
+Insert the nonempty prescriptions, rejecting any crossing between
+clades and ignoring duplicates. Test each inserted $D$ against every
+nonempty support. Reject a violation of~\eqref{eq:pin}. If $D$ crosses
+$S_i$, check the pair in~\eqref{eq:cladeforce}
+against~\eqref{eq:certificate} and insert both sets, rejecting any
+failed test. Process new clades until none remain. In a one-sided
+instance an empty support can be treated separately. When $P_i$ is
+empty omit both events. Otherwise $F_i$ is empty and we may take
+$A_i=B_i=U$. These choices are compatible with every clade.
+
+\begin{lemma}[One-sided extension]\label{lem:one}
+Suppose either all $P_i$ are empty or all $F_i$ are empty. A certificate
+respecting $\req$ exists if and only if the cell constraints alone are
+feasible and directed closure with $\req$ succeeds.
+\end{lemma}
+
+\begin{proof}
+Necessity follows from~\eqref{eq:cladeforce} and~\eqref{eq:pin}.
+For sufficiency fix a witness for the cells alone. Discard the
+empty-support columns as above. We may assume $U\ne\varnothing$.
+Add $U$ and the singletons to the successful closure to obtain an
+inclusion tree. These additions pass both tests. For a forced column
+use~\eqref{eq:cladeforce}. Its sets are already in the tree, and any
+second forcing clade must give the same pair by laminarity.
+
+\smallskip
+\noindent\emph{Locating the other columns.}
+Assign each unforced column to the least node $H$ containing
+$T_i=S_i\cup P_i$. If $S_i=H$, then $P_i=\varnothing$ and
+$(A_i,B_i)=(H,\varnothing)$ works. Otherwise $S_i$ is a union of
+children of $H$. Indeed, any child meeting $S_i$ cannot cross it, and
+a child strictly containing $S_i$ would contain $P_i$ as well
+by~\eqref{eq:pin}, contradicting minimality. A child may equal $S_i$
+when the post-loss pins lie in other children.
+
+For a fixed $H$ keep only its remaining assigned columns and the rows
+in $H$. Intersecting the original certificate with $H$ preserves
+laminarity and~\eqref{eq:certificate} for the restricted pins.
+Use Lemma~\ref{lem:certificate} to realize this restriction. Within
+each child, all rows now have the same \emph{binary profile}, meaning
+the list of indicators of state~1 on these columns. We need one row
+per child with that profile and with every pin required by any row of
+the child. The direction of the pins determines how to obtain it.
+
+\smallskip
+\noindent\emph{Only pre-gain pins.}
+Place the representative at the lowest common ancestor of the child's
+rows. If they all have state~1 in a column, this ancestor is below
+the gain and outside the loss. If all have binary zero and some row
+is outside the gain, the ancestor is outside it too. Otherwise all the
+rows are below the loss and so is their common ancestor. This preserves
+the binary profile and every pre-gain pin, since any row pinned to
+state~0 places the ancestor outside the gain.
+
+\smallskip
+\noindent\emph{Only post-loss pins.}
+We merge two rows $x,y$ with identical binary profiles, identifying
+their names with their placements during the construction. If the
+vertices are comparable by ancestry, keep the deeper one. It retains
+every state~2 of the other because this state is irreversible.
+
+Otherwise let $v$ be their lowest common ancestor. It has their
+binary profile. For two ones the path between them stays in state~1.
+For two binary zeros, state~1 at $v$ would require a loss on each of
+two different branches. Detach the child subtree of $v$ containing
+$y$ and reattach it at $x$ by the same incoming edge. Since $x$ lies
+in the other branch this gives a tree. Keep the event labels and
+propagate the states again.
+
+To check the graft, consider a coordinate that changes on the path
+from $v$ to $x$. The endpoint profiles agree, so the path must contain
+its entire gain-loss pair, changing state~0 at $v$ to state~2 at $x$.
+Neither event can occur on the reattached edge or anywhere in the
+moved subtree. In this coordinate every vertex of the moved subtree
+therefore changes from state~0 to state~2. All other coordinates
+inherit the same state at the attachment as before. Thus the incoming
+edge retains its transition, all binary profiles persist, and no
+post-loss pin anywhere is lost. Row $y$ now also inherits every
+state~2 of $x$. Keep $y$ as the merged representative. Repeating the
+operation within each child preserves the pins already collected in
+all other children.
+
+\smallskip
+\noindent\emph{Expansion.}
+Restrict the resulting certificate to the representatives and replace
+each representative in a set by its whole child. This inverse image
+preserves laminarity and set differences. Each required post-loss row
+lies in $H$ and its representative has state~2. Every pre-gain pin in
+$H$ survives by the ancestor construction, and those outside $H$
+are respected because the expanded gain lies inside $H$. Thus the
+expanded pairs satisfy~\eqref{eq:certificate} on $U$. They are unions
+of children. As in Theorem~\ref{thm:extension}, sets constructed at
+disjoint nodes are disjoint, and those from a descendant lie inside
+one child of the ancestor. They are also compatible with every clade
+of the closure, including the forced pairs. This proves sufficiency.
+\end{proof}
+
+\subsection{A component algorithm for the two one-sided cases}\label{sec:components}
+
+We now decide feasibility without a starting witness. A post-loss
+row must stay with its gain even when it has binary zero. Accordingly,
+the hyperedge for a pending column is $T_i=S_i\cup P_i$. Initially
+the pending list contains all columns of nonempty support, and the
+set $\loss$ of outstanding required losses is empty. Retain the
+choices already made for empty supports. Use the pending hyperedges
+and the members of $\loss$ as hyperedges on $U$. Components are given
+by chains of intersecting hyperedges, with a singleton component for
+each row in no edge. Use a fixed input order throughout.
+\begin{enumerate}
+\item If there are no pending columns, accept. Otherwise take the
+component $W$ of the first pending column. If $W\in\loss$, remove
+it from $\loss$ and restart.
+\item Try each pending column $i$ in $W$, skipping it if
+$F_i\cap W\ne\varnothing$. Set $D=W\setminus S_i$. Run directed
+closure on \emph{all} pending columns of $W$, including $i$, with
+pins restricted to $W$. Prescribe the local members of $\loss$ and
+the proposed loss $D$.
+\item On the first success record $(A_i,B_i)=(W,D)$, remove $i$
+from the pending list, insert $D$ into $\loss$ if nonempty and
+restart. Only the proposed loss needs to be retained from this trial.
+If no trial succeeds, reject.
+\end{enumerate}
+
+\begin{proof}[Proof of the polynomial cases of Theorem~\ref{thm:directed}]
+At any stage feasibility means that the pending columns have a
+certificate compatible with $\loss$. Components are independent.
+For necessity intersect event sets with the appropriate component.
+For sufficiency combine disjoint local families. All post-loss pins
+are local by the choice of $T_i$, and pre-gain pins outside a component
+are automatic. A prescribed whole component can be restored above
+all its local sets, so removing it preserves feasibility.
+
+In a feasible component $W$ with a pending column, consider the
+maximal distinct members among the pending gains and prescribed
+clades in a local witness. They are disjoint and cover $W$ because
+every hyperedge lies in one of them. Intersections of hyperedges keep
+them in the same maximal member. Connectivity therefore forces a
+single maximal member $W$. If no prescription equals $W$, some
+pending gain equals $W$. Its loss must be $W\setminus S_i$, and
+its trial passes by necessity of closure.
+
+Conversely suppose any trial passes in a feasible component.
+Lemma~\ref{lem:one} supplies a local witness with $D$ prescribed.
+Replace the tried column's pair by $(W,D)$. The first set contains
+all local clades and the second is prescribed. Equation~\eqref{eq:certificate}
+holds because $P_i\subseteq W\setminus S_i$ and $F_i\cap W$ is empty.
+Hence committing this choice preserves feasibility.
+
+To see soundness even without initial feasibility, observe that the
+outstanding sets remain laminar. This follows from the insertion tests
+within a component and disjointness across components. At acceptance
+they give a feasible terminal family. Run the steps backwards.
+Components could only have subdivided in the forward direction,
+since each new loss is inside the old component. A deleted whole
+component can be restored and a recorded pair can be reinserted,
+since its loss, when nonempty, was required just after the step and
+its gain contains the entire local family. Thus all the recorded
+pairs coexist. Lemma~\ref{lem:certificate} gives the asserted tree.
+
+There are at most $m$ commitments and $m$ removals from $\loss$,
+and at most $m^2$ trials. Repeated scans of incidences compute the
+chosen component in $O(n^2m)$ time, since each growing scan adds a
+row. A laminar family of distinct nonempty sets has at most $2n-1$
+members by adjoining $U$ and singletons and counting as in
+Section~\ref{sec:extension}. In a trial, initialization costs at most
+$O(mn^2)$, and $O(nm)$ clade-column tests each make at most two
+insertion attempts costing $O(n^2)$ apiece. The resulting time is
+$O(n^3m^3)$. The working hierarchy occupies $O(n^2)$ words. The
+input, pending data and recorded pairs occupy $O(nm)$ words.
+Grouping equal sets, finding parents by inclusion and serializing
+the events fit these bounds, using the compact output of
+Lemma~\ref{lem:certificate}. If either dimension is zero the root
+alone suffices.
+\end{proof}
+
+\subsection{A mixed obstruction on four rows}\label{sec:obstruction}
+
+In the order $(S_i,P_i,F_i)$ take the two columns
+\[
+                 (2,4,\varnothing),\qquad (3,2,1).
+\]
+Without prescriptions the pairs $(24,4)$ and $(234,24)$ give a
+certificate. Prescribe the clade $14$. Neither singleton support
+crosses it and~\eqref{eq:pin} imposes no condition. Each column
+separately can respect $14$, using $(124,14)$ for the first or
+$(23,2)$ for the second.
+
+In a joint certificate the first gain contains $2$ and $4$, so it
+must contain $14$. The second gain contains $2$ and $3$ but excludes
+$1$. It meets the first gain and cannot contain it, so it lies inside
+it. The first loss therefore contains $1$ and $3$ but excludes $2$.
+It crosses the second gain. This disproves the extension equivalence
+for mixed pins even if the tests are augmented by checking each column
+separately.
+
+\subsection{A reduction for mixed pins}\label{sec:hardness}
+
+The obstruction above concerns a particular test. To prove hardness
+we encode truth values by the relative order of rows along a common
+path. The two kinds of pins let us require a row to precede or follow
+an interval on that path.
+
+\paragraph{Source problem.}
+We use $\sat$ with exactly three literal positions in each clause,
+permitting repetitions. Recall briefly why this convention gives an
+$\NP$-complete problem. An assignment can be checked in polynomial
+time. Conversely fix a deterministic polynomial-time verifier for
+any language in $\NP$ and an input $x$. Pad certificates to a fixed
+polynomial length, including a length field if needed. A single tape
+suffices with polynomial overhead, since a fixed number of tapes can
+be simulated by tracks with marked heads, scanning to read and then
+update the marked cells. Encode each cell by its symbol and either
+the state of a head there or a no-head marker. Its next encoding is a
+fixed function of the previous encodings of that cell and its two
+neighbors. Implement this finite truth table by a constant number of
+Boolean gates of fan-in at most two.
+
+Unroll the polynomially many time steps with enough blank cells on
+each side, stationary halting states and free certificate bits.
+Take the disjunction of the final accepting-state indicators. The
+circuit is constructible in polynomial time from $x$. Introduce a
+variable for each gate output. For every inconsistent assignment to
+a gate's inputs and output, use the clause falsified precisely by that
+assignment on those variables. Each clause has at most three literals.
+Fix constants and require acceptance by unit clauses, then repeat
+literals to fill short clauses. A satisfying extension exists exactly
+for accepting certificates. This proves the claim. We may require
+$c\geq1$ clauses by adjoining a tautology on a fresh variable if needed.
+
+\paragraph{Path projections.}
+Designate a row $t$ observed as binary zero in every column. Let $L$
+be the path from the root to its placement. For a row $u$, let
+$\pi(u)$ be the last common vertex of its root path and $L$. Write
+$<$ for strict order on $L$ starting at the root.
+
+\begin{lemma}[Path projection]\label{lem:path}
+If $t\in B_i$, both events of $i$ lie on $L$. Every row in $F_i$
+projects strictly before every row in $S_i$, and every row in $P_i$
+strictly after every row in $S_i$. All rows projecting between two
+state-one projections, including ties at the endpoints, have state~1.
+If $t\notin A_i$, all rows in $S_i\cup P_i$ have the same projection.
+\end{lemma}
+
+\begin{proof}
+In the first case the path to $t$ uses both events, leaving none on
+any branch off $L$. Each row thus has the state of its projection,
+and the states along $L$ occur in order $0,1,2$. In the second case
+the gain, if present, enters a subtree disjoint from $L$. All its
+descendants project to the same vertex. Without a gain the set
+$S_i\cup P_i$ is empty.
+\end{proof}
+
+\paragraph{Construction.}
+Let the formula have $v$ variables and $c$ clauses. In addition to
+$t$, give variable $i$ two signed rows $b_i^+,b_i^-$. Write $b(\ell)$
+for the row with the variable and sign of a literal $\ell$.
+For each clause introduce eight private rows
+\[
+                a,\quad d_0,d_1,d_2,d_3,\quad s_1,s_2,s_3.
+\]
+We suppress the clause index for these rows and the literals
+$\ell_1,\ell_2,\ell_3$ of that clause. Write $K$ for the set of all
+$8c$ clause rows and put
+\[
+                 K_i=K\cup\bigcup_{h>i}\{b_h^+,b_h^-\}.
+\]
+Use two columns per variable and four per clause as follows. All cells
+outside the three specified sets are free zeros.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column & Support $S$ & Post-loss $P$ & Pre-gain $F$ \\
+\midrule
+Variable $i$, sign $\epsilon\in\{+,-\}$ &
+$K_i\cup\{b_i^\epsilon\}$ & $\{t\}$ & $\varnothing$ \\
+Clause $(\ell_1,\ell_2,\ell_3)$ & $\{a\}$ & $\{t,d_3\}$ & $\{d_0\}$ \\
+Position $j\in\{1,2,3\}$ & $\{s_j\}$ & $\{d_{j-1},d_j\}$ &
+$\{b(\ell_j)\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The matrix has $(1+2v+8c)$ rows and $(2v+4c)$ columns and takes
+$O((v+c)^2)$ time and space to write densely. All supports are
+nonempty, with at most two post-loss and one pre-gain pins per
+column.
+
+A position whose gain is off $L$ forces equal projections for its
+two adjacent $d$ rows. The clause column separates the ends of this
+chain. For example, if position $k=2$ is chosen to certify the clause,
+position~1 can keep $d_0,d_1$ on a branch before the clause gain,
+and position~3 can keep $d_2,d_3$ on a branch after the clause loss.
+Position~2 must put both $d_1$ and $d_2$ below its own loss. We can
+do this by putting both its events on $L$ before the first branch.
+The pre-gain pin then requires its signed row to occur early.
+
+\begin{proof}[Proof of the hardness assertion in Theorem~\ref{thm:directed}]
+\emph{From a witness to an assignment.}
+Both columns of each variable have $t$ pinned post-loss.
+By Lemma~\ref{lem:path} their binary profiles depend only on projection.
+In the order of the two signs, $b_i^+$ has pattern $10$, $b_i^-$
+has $01$, and every row in the nonempty set $K_i$ has $11$.
+Different patterns cannot tie. Suppose $b_i^+$ projects first.
+An $11$ before it would put $10$ between two ones in the second
+column. An $11$ after $b_i^-$ would put $01$ between two ones in
+the first column. Thus every $11$ projects strictly between the signed
+rows. The same conclusion holds with the signs interchanged.
+
+Set variable $i$ true precisely when $\pi(b_i^+)<\pi(b_i^-)$.
+Since $K\subseteq K_i$, a literal is true precisely when its signed
+row precedes all clause rows in projection. A false literal follows
+all of them.
+
+For a clause, Lemma~\ref{lem:path} gives
+$\pi(d_0)<\pi(a)<\pi(d_3)$. If none of its position gains lies on
+$L$, the same lemma gives $\pi(d_{j-1})=\pi(d_j)$ for all three
+positions, a contradiction. For a gain on $L$ the loss must also
+lie on $L$, since $t$ is binary zero. Its pre-gain pin then implies
+$\pi(b(\ell_j))<\pi(s_j)$. As $s_j$ is a clause row, this literal
+is true. Every clause is satisfied.
+
+\smallskip
+\noindent\emph{From an assignment to a witness.}
+For each variable let $e_i$ be the signed row of its true literal
+and $l_i$ the other signed row. Refer to their two variable columns
+by the corresponding row names. Choose one true position $k$ for
+each clause. Begin at an all-zero root and use one edge per event,
+inheriting every other state. The main path is built in three stages.
+\begin{enumerate}
+\item In increasing order $i=1,\ldots,v$, gain the column of $e_i$,
+place $e_i$, then gain the column of $l_i$. All variable columns
+are now active.
+\item For each clause in turn, gain its position $k$, place $s_k$
+and lose that position. Attach the early branch at this vertex.
+Continuing on the main path, gain the clause column, place $a$,
+lose the clause column and attach the late branch.
+\item In decreasing variable order lose the column of $e_i$, place
+$l_i$, then lose the column of $l_i$. Place $t$ at the final vertex.
+\end{enumerate}
+The early branch carries the positions $j<k$ and the rows
+$d_0,\ldots,d_{k-1}$. The late branch carries the positions $j>k$
+and $d_k,\ldots,d_3$. On each branch process its positions in
+increasing order, gaining the position, placing $s_j$ and losing
+the position. Place all its $d$ rows together at the endpoint,
+using the attachment vertex if the branch has no events.
+
+For variable $i$, both signs are active on $K_i$ by the reversed
+order of the final stage. Rows of variables $h<i$ occur before
+both gains or after both losses. Each of $e_i,l_i$ sees only its
+own sign active, and $t$ sees both losses. The clause column is
+active only at the observation $a$, with $d_0$ before its gain and
+$d_3,t$ after its loss. Position $k$ is active only at $s_k$.
+Its two required $d$ rows lie below its loss, and its true signed row
+was placed before its gain. For each unchosen position the two
+required $d$ rows are at the end of its own branch. No variable row
+descends from a gain on this branch, and the only observed one for
+that position is $s_j$. Thus all specified and free cells have
+allowed states. The tree uses exactly $2m$ single-event edges.
+
+Unchosen positions need not be false. Repetitions use the same
+signed row but distinct position columns, and complementary literals
+use opposite signed rows. Both directions therefore apply to arbitrary
+clauses in the stated convention. The polynomial many-one reduction
+and Lemma~\ref{lem:certificate} prove $\NP$-completeness, completing
+Theorem~\ref{thm:directed}.
+\end{proof}
+
+\section{Independent computational verification}\label{sec:checks}
+
+All general statements above have analytic proofs. The accompanying
+Python program checks finite instances against independent enumerations
+and replays constructed trees. It uses no tree recognition or
+satisfiability library. Table~\ref{tab:checks} gives the coverage.
+The suites overlap, and the five-row prescription count is part of
+the unrooted comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Finite comparisons. Yes and no count feasible and infeasible
+instances, respectively, where applicable.}\label{tab:checks}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Check & Cases & Yes & No \\
+\midrule
+Direct forcing tests, one to seven rows & 335,922 &
+\multicolumn{2}{r@{}}{131,616 four-crossings} \\
+Unrooted algorithm and extension & 104,768 & 27,052 & 77,716 \\
+\quad Five rows with up to two prescriptions & 57,344 & 3,036 & 54,308 \\
+Six-row triple families versus matching & 1,048,576 & 52,276 & 996,300 \\
+Pre-gain pins versus directed topologies & 12,774 & 8,719 & 4,055 \\
+Post-loss pins versus directed topologies & 12,774 & 7,413 & 5,361 \\
+Mixed search versus directed topologies & 3,000 & 1,921 & 1,079 \\
+Reduced formulas versus event-set search & 170 & 166 & 4 \\
+Fixed sign order and path positions & 128 & 38 & 90 \\
+Trees from assignments and true positions & 1,216 &
+\multicolumn{2}{r@{}}{All replayed and decoded} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Why binary topologies suffice.}
+Attach distinct pendant copies for all row placements, prune unobserved
+leaves and suppress degree-two vertices. Pruning cannot separate
+surviving vertices of a connected color class. Suppression replaces a
+two-edge path by an edge, retaining every monochromatic connection
+between surviving vertices and possibly joining further components.
+Nonformal row splits persist, though duplicate copies may disappear.
+Refine higher degrees using edges with identical endpoint labels.
+Conversely each resulting labeled binary topology is allowed in the
+original model.
+
+\paragraph{Unrooted enumeration.}
+Start with the edge on two labeled leaves. To add the next leaf,
+subdivide each possible edge and attach the leaf there. Deleting
+the highest numbered leaf and suppressing its parent recovers a unique
+insertion, so this enumerates each topology exactly once, including
+945 on seven leaves. Handle one leaf separately. For $n\geq2$ test
+all $2^{2n-2}$ assignments of one bit to the vertices of each topology.
+In each induced forest, vertices minus edges counts the components.
+Index the accepting topologies for each leaf pattern and intersect
+the indices over columns, since internal bits can be chosen independently.
+A separate traversal lists edge sides. On each topology through seven
+rows the accepted zero sets agreed exactly with the disjoint unions
+of two sides. A further enumeration used every ordered disjoint pair
+of pieces and every oriented test split, including formal splits,
+to check Lemma~\ref{lem:force} directly. There were no discrepancies.
+
+\paragraph{Extensions and matchings.}
+The topology indices test~\eqref{eq:extension}, the necessity of
+inserted splits and the algorithm's decisions. On acceptance the
+program checks the prescribed system and parts, then checks the
+constructed graph, row placements and labels and counts components
+by flood fill in each color of each column. A reduced family omits
+repetitions and columns covered by the star criterion. The comparisons
+include all reduced families on five rows with zero, one or two
+nontrivial prescriptions, all reduced families of width at most three
+on six rows and at most two on seven rows, and ordered matrices through
+width three on up to four rows. At each of six and seven rows they
+also include 15,000 seeded samples and 500 instances drawn from
+known feasible topologies.
+
+For five and six rows a separate comparison uses two indices, one
+over topologies and one over matchings. It suffices to enumerate
+maximum-cardinality matchings, since adding pairs of unused rows
+preserves every hit. The comparison visits every subfamily of the
+triples, including all $2^{\binom{6}{3}}$ six-row families. This
+count measures the index comparison alone. The constructive algorithm
+was run on the separate unrooted suite.
+
+\paragraph{Directed enumeration.}
+Add a leaf for the root, keeping a stem for a possible universal gain.
+The binary reduction above applies with the stem retained and with
+consecutive events recorded in order on compressed edges. Conversely
+these events can be serialized. For each topology try all legal gain
+and loss locations for one character, including absent events and
+both events on a single compressed edge. Propagate states from the
+root and take the union of the topology indices over the exact
+assignments permitted by a column. Intersections then check the two
+one-sided algorithms and their extension tests, including all ordered
+pairs of columns with one clade through three rows and sampled inputs
+through six rows. The mixed search is compared separately with this
+index on 3,000 sampled inputs.
+
+\paragraph{Exact search and the reduction.}
+For each pair $(A_i,B_i)$ start with lower bounds $(S_i\cup P_i,P_i)$
+and upper bounds $(U\setminus F_i,U\setminus(S_i\cup F_i))$.
+Propagate~\eqref{eq:certificate} and eliminate impossible relations
+between two sets among disjointness and the two weak inclusions.
+A unique remaining relation propagates exclusions or inclusions.
+Inconsistent bounds or an empty list of relations reject a branch.
+At a fixed point, crossing lower bounds already intersect, so any
+completion must enlarge one set to contain the other lower bound.
+Branch on the two possibilities, each strictly increasing a lower
+bound. Laminar lower bounds at a fixed point satisfy the certificate
+and finish a branch. Thus the search is exhaustive and sees only the
+pinned matrix.
+
+The tests compare this search with truth tables on the reduced
+formulas. Further tests fix the variable order and the subset of
+positions on the path for every single-variable clause. Feasibility
+then requires a nonempty subset consisting of true positions.
+The construction tests vary the assignment and the chosen true
+positions, replay every event and cell, and recover the assignment
+from projections. They include additional formulas checked by truth
+tables and construction alone.
+
+\paragraph{Reproduction.}
+The \href{https://github.com/zxcipo753/unrooted-12-phylogeny-and-constrained-012-trichotomy}{companion repository}
+provides the standalone verifier. The two invocations are
+\begingroup\small
+\begin{verbatim}
+python3 -W error -I -B verify_unrooted_and_constrained_phylogeny.py
+python3 -O -W error -I -B verify_unrooted_and_constrained_phylogeny.py
+\end{verbatim}
+\endgroup
+Both modes reported \texttt{PASS} with byte-identical standard output
+on Python 3.8.10, 3.9.6 and 3.12.14. The SHA-256 of that output is
+\begin{center}
+\small\texttt{3cdce1f18005298b56d76b6675dfaa7251acaf9936fd1ca914dff884a4bbe20a}.
+\end{center}
+All 33 negative controls were rejected. The abstract syntax tree
+(AST) counts were \texttt{0/0/0/0} for calls named \texttt{eval},
+\texttt{exec}, \texttt{compile} or \texttt{\_\_import\_\_} taken
+together, \texttt{pass} statements, assertions and exception handlers,
+respectively.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\raggedright
+
+\bibitem{benham1995cpm}
+C.~Benham, S.~Kannan, and T.~Warnow.
+Of chicken teeth and mouse eyes, or generalized character compatibility.
+In \emph{Combinatorial Pattern Matching (CPM 1995)}, LNCS,
+Springer (1995), 17--26.
+\url{https://doi.org/10.1007/3-540-60044-2_31}.
+
+\bibitem{benham}
+C.~Benham, S.~Kannan, M.~Paterson, and T.~Warnow.
+Hen's teeth and whale's feet: generalized characters and their compatibility.
+\emph{Journal of Computational Biology} \textbf{2}(4) (1995), 515--525.
+\url{https://doi.org/10.1089/cmb.1995.2.515}.
+
+\bibitem{bonizzoni2012}
+P.~Bonizzoni, C.~Braghin, R.~Dondi, and G.~Trucco.
+The binary perfect phylogeny with persistent characters.
+\emph{Theoretical Computer Science} \textbf{454} (2012), 51--63.
+\url{https://doi.org/10.1016/j.tcs.2012.05.035}. \arxiv{1110.6739}.
+
+\bibitem{bonizzoni2017}
+P.~Bonizzoni, A.~P.~Carrieri, G.~Della Vedova, R.~Rizzi, and G.~Trucco.
+A colored graph approach to perfect phylogeny with persistent characters.
+\emph{Theoretical Computer Science} \textbf{658} (2017), 60--73.
+\url{https://doi.org/10.1016/j.tcs.2016.08.015}.
+
+\bibitem{bonizzoni2014}
+P.~Bonizzoni, A.~P.~Carrieri, G.~Della Vedova, and G.~Trucco.
+Explaining evolution via constrained persistent perfect phylogeny.
+\emph{BMC Genomics} \textbf{15}(Suppl~6) (2014), Article S10.
+\url{https://doi.org/10.1186/1471-2164-15-S6-S10}.
+Related preprint, \emph{Algorithms for the Constrained Perfect Phylogeny
+with Persistent Characters}, \arxiv{1405.7497}.
+
+\bibitem{bonizzoni2025arx}
+P.~Bonizzoni, G.~Della Vedova, M.~Soto Gomez, and G.~Trucco.
+On Computing the Dollo-1 phylogeny in polynomial time.
+\arxiv{1611.01017v2}, 2016, revised June 2025.
+
+\bibitem{bonizzoni2025nc}
+P.~Bonizzoni, G.~Della Vedova, M.~Soto Gomez, and G.~Trucco.
+On recognizing graphs representing persistent perfect phylogenies.
+\emph{Natural Computing} \textbf{24}(3) (2025), 781--795.
+\url{https://doi.org/10.1007/s11047-025-10039-4}. \arxiv{2507.18281v1}.
+
+\bibitem{csernenszky}
+A.~Csernenszky, R.~R.~Martin, and A.~Pluh\'{a}r.
+On the complexity of Chooser--Picker positional games.
+\emph{Integers} \textbf{12}(3) (2012).
+\url{https://doi.org/10.1515/integ.2011.113}.
+
+\bibitem{dolphyin}
+D.~W.~Feng and M.~El-Kebir.
+Dolphyin: a combinatorial algorithm for identifying 1-Dollo phylogenies
+in cancer.
+\emph{Algorithms for Molecular Biology} \textbf{21}(1) (2026), Article~11.
+\url{https://doi.org/10.1186/s13015-026-00303-2}.
+
+\bibitem{goldberg}
+L.~A.~Goldberg, P.~W.~Goldberg, C.~A.~Phillips, E.~Sweedyk, and T.~Warnow.
+Minimizing phylogenetic number to find good evolutionary trees.
+\emph{Discrete Applied Mathematics} \textbf{71}(1--3) (1996), 111--136.
+\url{https://doi.org/10.1016/S0166-218X(96)00060-1}.
+
+\bibitem{gusfield}
+D.~Gusfield.
+Persistent Phylogeny: A Galled-Tree and Integer Linear Programming Approach.
+\arxiv{1506.00678}, 2015.
+
+\bibitem{hegyhati}
+M.~Hegyh\'{a}ti and Zs.~Tuza.
+Colorability of mixed hypergraphs and their chromatic inversions.
+\emph{Journal of Combinatorial Optimization} \textbf{25}(4) (2013), 737--751.
+\url{https://doi.org/10.1007/s10878-012-9559-7}.
+
+\bibitem{manuch2009}
+J.~Ma\v{n}uch, M.~Patterson, and A.~Gupta.
+On the Generalised Character Compatibility Problem for Non-branching
+Character Trees.
+In \emph{Computing and Combinatorics (COCOON 2009)}, LNCS \textbf{5609},
+Springer (2009), 268--276.
+\url{https://doi.org/10.1007/978-3-642-02882-3_27}.
+
+\bibitem{manuch2011}
+J.~Ma\v{n}uch, M.~Patterson, and A.~Gupta.
+Towards a Characterisation of the Generalised Cladistic Character
+Compatibility Problem for Non-branching Character Trees.
+In \emph{Bioinformatics Research and Applications (ISBRA 2011)},
+LNCS \textbf{6674}, Springer (2011), 440--451.
+\url{https://doi.org/10.1007/978-3-642-21260-4_41}.
+
+\bibitem{patterson2012}
+M.~D.~Patterson.
+\emph{Variants of the Consecutive-Ones Property motivated by the
+reconstruction of ancestral species}.
+Ph.D.\ dissertation, University of British Columbia (2012).
+\url{https://doi.org/10.14288/1.0052159}.
+
+\bibitem{peng2026dollo}
+Q.~Peng and P.~Wu.
+A Polynomial-Time Algorithm for General 1-Dollo Persistent Phylogeny
+via Laminar Closure.
+Preprint, December 2026.
+\url{https://doi.org/10.5281/zenodo.25116759}.
+
+\end{thebibliography}
+\end{document}
